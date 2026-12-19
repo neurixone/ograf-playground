@@ -48,7 +48,7 @@ npx serve ..    # serve the parent folder, then open /ograf-playground/
 ## Related
 
 - [NeurixOne OGraf Templates](https://github.com/neurixone/ograf-templates): free graphics to start from
-- [Build your first OGraf graphic](https://developers.neurixone.com/guides/ograf-quickstart.html)
+- [Build your first OGraf graphic](https://neurixone.github.io/developers/guides/ograf-quickstart.html)
 - [Neurix Live](https://neurixone.com): run OGraf graphics on your live shows and streams
 
 ## License
