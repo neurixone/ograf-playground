@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ograf-playground
+      - uses: actions/checkout@v4
+        with:
+          repository: neurixone/ograf-templates
+          path: ograf-templates
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - working-directory: ograf-playground
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+          git diff --exit-code vendor/ || (echo "vendor/validator.js is out of date. Run npm run build." && exit 1)
+          npm test

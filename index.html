@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGraf Playground | NeurixOne</title>
+<meta name="description" content="Load any EBU OGraf graphic in your browser, edit its data, play it and check its manifest against the standard. Free and open source.">
+<link rel="icon" href="docs/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="docs/icon.svg" alt="" width="26" height="26"><b>OGraf Playground</b><span>by <a href="https://neurixone.com" target="_blank" rel="noopener">NeurixOne</a></span></div>
+  <nav><a href="https://github.com/neurixone/ograf-playground" target="_blank" rel="noopener">GitHub</a><a href="https://ograf.ebu.io" target="_blank" rel="noopener">OGraf specification</a></nav>
+</header>
+
+<div class="app">
+  <section class="left">
+    <div class="panel">
+      <div class="label">Load a graphic</div>
+      <select id="example" aria-label="Example graphics"><option value="">Choose an example</option></select>
+      <div class="or">or</div>
+      <div class="inline"><input id="url" placeholder="https://…/my-graphic.ograf.json" aria-label="Manifest address"><button id="loadUrl">Load</button></div>
+      <div class="or">or</div>
+      <label class="drop" id="drop">
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <b>Open a folder from your computer</b>
+        <span>or drop it here. Files stay in your browser.</span>
+      </label>
+    </div>
+
+    <div class="panel" id="infoPanel" hidden>
+      <div class="label">Manifest</div>
+      <div id="info"></div>
+      <div id="validation"></div>
+    </div>
+
+    <div class="panel" id="checkPanel" hidden>
+      <div class="label">Lifecycle check</div>
+      <p class="hint">Runs load, play, update, every custom action, an interrupted stop and play, play to the end, stop and dispose.</p>
+      <button id="check">Run lifecycle check</button>
+      <ol id="checkResults"></ol>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="stage-wrap">
+      <div class="stage bg-studio" id="stage"></div>
+    </div>
+    <div class="toolbar">
+      <div class="group">
+        <button class="primary" id="play" disabled>Play</button>
+        <button id="update" disabled>Update</button>
+        <button class="stop" id="stop" disabled>Stop</button>
+        <span class="step" id="step"></span>
+      </div>
+      <div class="group" id="customActions"></div>
+      <div class="group right">
+        <label class="tiny"><input type="checkbox" id="skip"> Skip animation</label>
+        <select id="bg" aria-label="Background">
+          <option value="studio">Studio backdrop</option>
+          <option value="checker">Transparent</option>
+          <option value="green">Green</option>
+          <option value="black">Black</option>
+        </select>
+      </div>
+    </div>
+    <div class="panel log"><div class="label">Log</div><div id="log"></div></div>
+  </section>
+
+  <section class="right">
+    <div class="panel">
+      <div class="label">Data</div>
+      <form id="form" autocomplete="off"><p class="hint">Load a graphic to edit its data.</p></form>
+      <details><summary>Edit as JSON</summary><textarea id="json" spellcheck="false" aria-label="Data as JSON"></textarea><button id="applyJson" type="button">Apply JSON</button></details>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

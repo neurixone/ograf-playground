@@ -1,0 +1,18 @@
+{
+  "name": "@neurixone/ograf-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Load, control and validate EBU OGraf graphics in the browser.",
+  "license": "MIT",
+  "author": "NeurixOne <info@neurixone.com> (https://neurixone.com)",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/validator.mjs --bundle --format=esm --minify --outfile=vendor/validator.js",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "esbuild": "^0.24.0",
+    "playwright": "^1.49.0"
+  }
+}

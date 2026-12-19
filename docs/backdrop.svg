@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3a5c"/><stop offset=".55" stop-color="#2d5a7e"/><stop offset="1" stop-color="#4a7a96"/>
+    </linearGradient>
+    <radialGradient id="l1" cx=".22" cy=".38" r=".35"><stop offset="0" stop-color="#ffd9a1" stop-opacity=".55"/><stop offset="1" stop-color="#ffd9a1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="l2" cx=".78" cy=".3" r=".4"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient>
+    <filter id="b"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#l1)"/>
+  <rect width="1920" height="1080" fill="url(#l2)"/>
+  <g filter="url(#b)" opacity=".55">
+    <rect x="120" y="420" width="160" height="660" fill="#16324f"/><rect x="300" y="330" width="210" height="750" fill="#1a3a5a"/>
+    <rect x="540" y="470" width="150" height="610" fill="#14304c"/><rect x="1180" y="360" width="190" height="720" fill="#183857"/>
+    <rect x="1400" y="450" width="230" height="630" fill="#15314e"/><rect x="1660" y="300" width="170" height="780" fill="#1b3c5d"/>
+  </g>
+</svg>
