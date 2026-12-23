@@ -1,0 +1,38 @@
+# Commit names check (house rule "How we change code" 9). Copy unchanged into
+# .github/workflows/ in public repositories (GitHub-hosted runners, so forks never reach our machines).
+# Fails a pull request whose commits, title or description name an AI tool or carry a Co-Authored-By line. File names such as CLAUDE.md are allowed.
+name: commit-names
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check authors, co-authors and messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          pattern='claude|anthropic|chatgpt|openai|copilot|cursor ?agent|grok|gemini|codex|devin|ai assistant'
+          text=$(git log --format='%an%n%ae%n%cn%n%ce%n%B' "$BASE..$HEAD"; printf '%s\n%s\n' "$TITLE" "$BODY")
+          # File and folder names that tools need (CLAUDE.md, .claude/, .cursor/) are allowed.
+          clean=$(printf '%s\n' "$text" | sed -E 's/(\.?claude\.md|\.claude\/|\.cursor\/|agents\.md)//Ig')
+          hits=$(printf '%s\n' "$clean" | grep -inE "($pattern)|^co-authored-by:" || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Commits and pull requests are by NeurixOne only (house rule 9). Remove these lines and push again:"
+            printf '%s\n' "$hits"
+            exit 1
+          fi
+          echo "Commit names are clean."
